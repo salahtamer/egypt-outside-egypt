@@ -4,7 +4,7 @@
 **Team:** Salah Tamer Salah Abdelgawad
 
 **Live site:** https://egypt-outside-egypt.vercel.app
-**Figma design:** TODO
+**Figma design:** https://www.figma.com/design/T9IAYW3VExMtQypxBwfDRs/Egypt-Outside-Egypt?node-id=17-2
 
 ## Run
     npm install
