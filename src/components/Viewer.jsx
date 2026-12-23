@@ -2,13 +2,20 @@ import { Component, Suspense, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useGLTF, OrbitControls, Bounds, Center, Html } from '@react-three/drei'
 
-// Shows a message instead of a blank page if the model cannot load (site stopped, or file missing)
+// Shows a message instead of a blank page if the model cannot load (for example, the internet dropped)
 class ModelError extends Component {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
+  tryAgain = () => {
+    useGLTF.clear(this.props.path) // forget the failed download
+    this.setState({ failed: false }) // show the viewer again, which downloads the model again
+  }
   render() {
     return this.state.failed
-      ? <p className="viewer message">Could not load {this.props.path}. Is the site running (npm run dev)? Then refresh the page.</p>
+      ? <div className="viewer message">
+          <p>The 3D model did not load. Check your internet connection.</p>
+          <button className="button" onClick={this.tryAgain}>Try again</button>
+        </div>
       : this.props.children
   }
 }
