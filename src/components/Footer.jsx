@@ -1,3 +1,3 @@
 export default function Footer() {
-  return <footer>Student project for the Multimedia course</footer>
+  return <footer>Made by Salah Tamer for the Multimedia project</footer>
 }
