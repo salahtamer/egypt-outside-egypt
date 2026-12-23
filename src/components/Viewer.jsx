@@ -2,7 +2,7 @@ import { Component, Suspense, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useGLTF, OrbitControls, Bounds, Center, Html } from '@react-three/drei'
 
-// Shows a message instead of a blank page if the model cannot load (for example, the internet dropped)
+// Shows a picture instead of the model if 3D fails (the internet dropped, or the browser blocks WebGL)
 class ModelError extends Component {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
@@ -13,7 +13,8 @@ class ModelError extends Component {
   render() {
     return this.state.failed
       ? <div className="viewer message">
-          <p>The 3D model did not load. Check your internet connection.</p>
+          <img src={this.props.image} alt={this.props.name} />
+          <p>The 3D model could not open here, so this is a picture of it.</p>
           <button className="button" onClick={this.tryAgain}>Try again</button>
         </div>
       : this.props.children
@@ -36,9 +37,9 @@ function Model({ path, name }) {
 }
 
 // zoom={false} keeps the mouse wheel for scrolling the page
-export default function Viewer({ path, name, zoom = true }) {
+export default function Viewer({ path, image, name, zoom = true }) {
   return (
-    <ModelError key={path} path={path}>
+    <ModelError key={path} path={path} image={image} name={name}>
       <div className="viewer" role="img" aria-label={`3D model of ${name}`}>
         <Canvas camera={{ position: [0, 1, 5], fov: 45 }}>
           <ambientLight intensity={1.2} />

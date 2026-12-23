@@ -7,7 +7,7 @@ export default function Item() {
   if (!item) return <section><h1>Item not found</h1><Link to="/collection">Back to collection</Link></section>
   return (
     <section className="split">
-      <Viewer path={item.model} name={item.name} />
+      <Viewer path={item.model} image={item.image} name={item.name} />
       <div>
         <h1>{item.name}</h1>
         <dl>

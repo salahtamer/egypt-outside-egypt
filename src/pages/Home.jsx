@@ -13,7 +13,7 @@ export default function Home() {
     <section className="showcase">
       <h1>Egypt outside Egypt</h1>
       <p>Three objects, and how each one left home.</p>
-      <Viewer path={item.model} name={item.name} zoom={false} />
+      <Viewer path={item.model} image={item.image} name={item.name} zoom={false} />
       <div className="controls">
         <button onClick={() => move(-1)} aria-label="Previous object">←</button>
         <h2>{item.name}</h2>
