@@ -15,6 +15,7 @@ export default function About() {
           </li>
         ))}
       </ul>
+      <p>The pictures of the objects were made from these same 3D models.</p>
     </section>
   )
 }

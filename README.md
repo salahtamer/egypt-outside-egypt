@@ -17,6 +17,8 @@
 | [Younger Memnon](https://sketchfab.com/3d-models/statue-of-ramesses-ii-the-younger-memnon-42cc89bb3fd840d7b0356bd536379a92) | The British Museum | CC BY-NC-SA 4.0 | Compressed to load faster |
 | [Gayer-Anderson Cat](https://sketchfab.com/3d-models/the-gayer-anderson-cat-0caec73829904e5986e31ae377d1bb60) | danielpett | CC BY 4.0 | Compressed to load faster |
 
+The pictures in `public/images` were made from these same models.
+
 ## AI use log
 | Tool | Used for | What I did or changed myself |
 |---|---|---|
